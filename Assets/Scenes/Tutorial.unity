@@ -3817,6 +3817,10 @@ PrefabInstance:
       propertyPath: animacaoDoTutorial
       value: 
       objectReference: {fileID: 341257988}
+    - target: {fileID: 1592478080695941755, guid: c0bf9863feaa8274f8e850c084c153f5, type: 3}
+      propertyPath: efeitosParaSpawnar
+      value: 
+      objectReference: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
     - target: {fileID: 7214841319682389785, guid: c0bf9863feaa8274f8e850c084c153f5, type: 3}
       propertyPath: m_Name
       value: Pilar_2
@@ -4282,7 +4286,7 @@ MonoBehaviour:
   reloadSoundPlayer: {fileID: 0}
   movingSoundBoss: {fileID: 0}
   attackSoundBoss: {fileID: 0}
-  damageSoundBoss: {fileID: 0}
+  damageSoundBoss: {fileID: 8300000, guid: cea505053e8e603499a389305fc7620a, type: 3}
   dieSoundBoss: {fileID: 0}
   missilSoundBoss: {fileID: 0}
   trocaDeFaseSoundBoss: {fileID: 0}
@@ -6826,6 +6830,10 @@ PrefabInstance:
       propertyPath: animacaoDoTutorial
       value: 
       objectReference: {fileID: 341257988}
+    - target: {fileID: 1592478080695941755, guid: c0bf9863feaa8274f8e850c084c153f5, type: 3}
+      propertyPath: efeitosParaSpawnar
+      value: 
+      objectReference: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
     - target: {fileID: 7214841319682389785, guid: c0bf9863feaa8274f8e850c084c153f5, type: 3}
       propertyPath: m_Name
       value: Pilar_3
@@ -7075,6 +7083,10 @@ PrefabInstance:
       propertyPath: animacaoDoTutorial
       value: 
       objectReference: {fileID: 341257988}
+    - target: {fileID: 1592478080695941755, guid: c0bf9863feaa8274f8e850c084c153f5, type: 3}
+      propertyPath: efeitosParaSpawnar
+      value: 
+      objectReference: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
     - target: {fileID: 7214841319682389785, guid: c0bf9863feaa8274f8e850c084c153f5, type: 3}
       propertyPath: m_Name
       value: Pilar_1
