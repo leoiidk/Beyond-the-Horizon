@@ -3668,7 +3668,7 @@ MonoBehaviour:
   playerData: {fileID: 1653937199}
   trBoss: {fileID: 1639531053}
   limiteDoCenario: {fileID: 286111841}
-  diametroZonaNegativa: 30
+  diametroZonaNegativa: 40
   diametroZonaSegura: 80
   raioLongeDoPlayer: 10
   alturaDoSpawn: 2
@@ -4997,6 +4997,7 @@ MonoBehaviour:
   attackSoundPlayer: {fileID: 8300000, guid: d7db42cbc3994b945973240f372a1759, type: 3}
   damageSoundPlayer: {fileID: 0}
   dieSoundPlayer: {fileID: 8300000, guid: 4b593fc269a20f04fa4348e5408e7ff5, type: 3}
+  reloadSoundPlayer: {fileID: 8300000, guid: 0537819d3f21c0944bc3899751443815, type: 3}
   movingSoundBoss: {fileID: 0}
   attackSoundBoss: {fileID: 8300000, guid: ea6a0325a4a5f4243923e2e4a1e95a4f, type: 3}
   damageSoundBoss: {fileID: 8300000, guid: cea505053e8e603499a389305fc7620a, type: 3}
@@ -9746,6 +9747,7 @@ SceneRoots:
   - {fileID: 1335191617}
   - {fileID: 1852409175}
   - {fileID: 1516723087}
+  - {fileID: 264662074}
   - {fileID: 2510964}
   - {fileID: 1178920114}
   - {fileID: 734062632}
@@ -9756,7 +9758,6 @@ SceneRoots:
   - {fileID: 2132442166}
   - {fileID: 332683691}
   - {fileID: 1267790079}
-  - {fileID: 264662074}
   - {fileID: 841023299}
   - {fileID: 19603477}
   - {fileID: 371816919}

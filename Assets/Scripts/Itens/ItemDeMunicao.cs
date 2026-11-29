@@ -25,6 +25,8 @@ namespace Itens
             PlayerData player = outro.GetComponentInParent<PlayerData>();
             if (player == null) return;
 
+            SoundManager.instance.SfxReloadPlayer();
+
             player.AddBullets(balasRecebidas);
             Destroy(gameObject);
         }

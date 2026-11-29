@@ -28,6 +28,7 @@ public class SoundManager : MonoBehaviour
     [SerializeField] AudioClip attackSoundPlayer;
     [SerializeField] AudioClip damageSoundPlayer;
     [SerializeField] AudioClip dieSoundPlayer;
+    [SerializeField] AudioClip reloadSoundPlayer;
 
     [Header("Boss")]
     [SerializeField] AudioClip movingSoundBoss;
@@ -149,5 +150,10 @@ public class SoundManager : MonoBehaviour
     {
         if (clip == null || sfxManager == null) return;
         sfxManager.PlayOneShot(clip, volume);
+    }
+
+    public void SfxReloadPlayer()
+    {
+        Tocar(reloadSoundPlayer);
     }
 }
