@@ -7371,6 +7371,7 @@ MonoBehaviour:
   tempoFlash: 0.1
   rendBoss: {fileID: 329106158}
   rendBall: {fileID: 1100052982}
+  efeitosParaSpawnar: {fileID: 5880797563127281583, guid: 265d3a5ba69981a4698ceabcedf368b0, type: 3}
 --- !u!114 &1639531059
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -2,6 +2,7 @@ using System.Collections;
 using Commander.Ataques;
 using Commander.Estados;
 using Commander.Eventos;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -39,6 +40,7 @@ namespace Commander
         private Material materialOriginalBall;
         [SerializeField] Renderer rendBoss;
         [SerializeField] Renderer rendBall;
+        [SerializeField] GameObject efeitosParaSpawnar;
 
         private Collider _colisor;
         private Renderer[] _renderers;
@@ -121,6 +123,8 @@ namespace Commander
         {
             if (objetoQueColidiu.gameObject.CompareTag("PlayerProjectile"))
             {
+                ContactPoint contato = objetoQueColidiu.contacts[0];
+                Instantiate(efeitosParaSpawnar, contato.point, quaternion.LookRotation(contato.normal,Vector3.up));
                 TomarDano();
             }
         }
