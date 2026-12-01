@@ -14,18 +14,18 @@ namespace Itens
         [Header("Referências")]
         [Tooltip("Balas e posição do player: o item aparece quando as balas acabam")]
         [SerializeField] PlayerData playerData;
-        [Tooltip("Centro da zona negativa e da zona segura (usa a posição atual do boss)")]
+        [Tooltip("Centro da zona negativa (usa a posição atual do boss)")]
         [SerializeField] Transform trBoss;
         [Tooltip("Limite do cenário (hoje é o \"invisible wall\")")]
         [SerializeField] Collider limiteDoCenario;
 
-        [Header("Zonas (diâmetro)")]
-        [Tooltip("Zona em volta do boss onde o item NÃO pode aparecer")]
+        [Header("Zonas")]
+        [Tooltip("Diâmetro da zona em volta do boss onde o item NÃO pode aparecer")]
         [SerializeField] float diametroZonaNegativa = 20f;
-        [Tooltip("Zona em volta do boss que serve de base para o spawn")]
-        [SerializeField] float diametroZonaSegura = 60f;
-        [Tooltip("Raio em volta do player onde o item NÃO pode aparecer")]
+        [Tooltip("Distância mínima do player em que o item pode aparecer")]
         [SerializeField, Min(0)] float raioLongeDoPlayer = 15f;
+        [Tooltip("Distância máxima do player em que o item pode aparecer")]
+        [SerializeField, Min(0)] float raioPertoDoPlayer = 25f;
         [Tooltip("Altura (Y) em que o item aparece, ex.: nível da água")]
         [SerializeField] float alturaDoSpawn;
         [SerializeField] int maxTentativas = 30;
@@ -52,16 +52,16 @@ namespace Itens
         [ContextMenu("Spawnar Item")]
         public GameObject SpawnarItem()
         {
-            if (prefabItem == null || trBoss == null)
+            if (prefabItem == null || trBoss == null || playerData == null)
             {
-                Debug.LogWarning("[SpawnDeItens] prefabItem ou trBoss não configurado", this);
+                Debug.LogWarning("[SpawnDeItens] prefabItem, trBoss ou playerData não configurado", this);
                 return null;
             }
 
             for (int i = 0; i < maxTentativas; i++)
             {
-                Vector3 ponto = SortearPontoNoAnel();
-                if (EstaDentroDoLimite(ponto) && EstaLongeDoPlayer(ponto))
+                Vector3 ponto = SortearPontoPertoDoPlayer();
+                if (EstaDentroDoLimite(ponto) && EstaForaDaZonaNegativa(ponto))
                 {
                     GameObject item = Instantiate(prefabItem, ponto, Quaternion.identity);
                     Destroy(item, tempoVisivel);
@@ -69,20 +69,17 @@ namespace Itens
                 }
             }
 
-            Debug.LogWarning($"[SpawnDeItens] Nenhum ponto válido em {maxTentativas} tentativas. Confira os diâmetros das zonas e o limite do cenário.", this);
+            Debug.LogWarning($"[SpawnDeItens] Nenhum ponto válido em {maxTentativas} tentativas. Confira os raios do player, a zona negativa e o limite do cenário.", this);
             return null;
         }
 
-        // sorteio uniforme na área entre a zona negativa e a zona segura
-        Vector3 SortearPontoNoAnel()
+        // sorteio uniforme no anel em volta do player, entre a distância mínima e a máxima
+        Vector3 SortearPontoPertoDoPlayer()
         {
-            float raioNegativo = diametroZonaNegativa * 0.5f;
-            float raioSeguro = diametroZonaSegura * 0.5f;
-
-            float raio = Mathf.Sqrt(Random.Range(raioNegativo * raioNegativo, raioSeguro * raioSeguro));
+            float raio = Mathf.Sqrt(Random.Range(raioLongeDoPlayer * raioLongeDoPlayer, raioPertoDoPlayer * raioPertoDoPlayer));
             float angulo = Random.Range(0f, Mathf.PI * 2f);
 
-            Vector3 centro = CentroDasZonas();
+            Vector3 centro = PosicaoDoPlayerNoPlano();
             return new Vector3(centro.x + Mathf.Cos(angulo) * raio, alturaDoSpawn, centro.z + Mathf.Sin(angulo) * raio);
         }
 
@@ -98,7 +95,7 @@ namespace Itens
 
             // se o caminho do boss até o ponto atravessa a parede, o ponto está fora do cenário
             // testa nos dois sentidos porque o raycast só acerta a face da frente do MeshCollider
-            Vector3 centro = CentroDasZonas();
+            Vector3 centro = CentroDoBoss();
             return !AtravessaLimite(centro, ponto) && !AtravessaLimite(ponto, centro);
         }
 
@@ -113,26 +110,31 @@ namespace Itens
             return false;
         }
 
-        // distância só no plano XZ, a altura do barco não conta
-        bool EstaLongeDoPlayer(Vector3 ponto)
+        // distância só no plano XZ, a altura do boss não conta
+        bool EstaForaDaZonaNegativa(Vector3 ponto)
         {
-            if (playerData == null) return true;
-
-            Vector3 posPlayer = playerData.transform.position;
-            Vector2 diferenca = new Vector2(ponto.x - posPlayer.x, ponto.z - posPlayer.z);
-            return diferenca.sqrMagnitude >= raioLongeDoPlayer * raioLongeDoPlayer;
+            Vector3 centro = CentroDoBoss();
+            Vector2 diferenca = new Vector2(ponto.x - centro.x, ponto.z - centro.z);
+            float raioNegativo = diametroZonaNegativa * 0.5f;
+            return diferenca.sqrMagnitude >= raioNegativo * raioNegativo;
         }
 
-        Vector3 CentroDasZonas()
+        Vector3 CentroDoBoss()
         {
             return new Vector3(trBoss.position.x, alturaDoSpawn, trBoss.position.z);
         }
 
+        Vector3 PosicaoDoPlayerNoPlano()
+        {
+            Vector3 posPlayer = playerData.transform.position;
+            return new Vector3(posPlayer.x, alturaDoSpawn, posPlayer.z);
+        }
+
         void OnValidate()
         {
-            if (diametroZonaSegura < diametroZonaNegativa)
+            if (raioPertoDoPlayer < raioLongeDoPlayer)
             {
-                diametroZonaSegura = diametroZonaNegativa;
+                raioPertoDoPlayer = raioLongeDoPlayer;
             }
         }
 
@@ -141,23 +143,19 @@ namespace Itens
             if (trBoss != null)
             {
                 // círculos achatados no plano XZ
-                Gizmos.matrix = Matrix4x4.TRS(CentroDasZonas(), Quaternion.identity, new Vector3(1f, 0.001f, 1f));
-
+                Gizmos.matrix = Matrix4x4.TRS(CentroDoBoss(), Quaternion.identity, new Vector3(1f, 0.001f, 1f));
                 Gizmos.color = Color.red;
                 Gizmos.DrawWireSphere(Vector3.zero, diametroZonaNegativa * 0.5f);
-
-                Gizmos.color = Color.green;
-                Gizmos.DrawWireSphere(Vector3.zero, diametroZonaSegura * 0.5f);
-
                 Gizmos.matrix = Matrix4x4.identity;
             }
 
             if (playerData != null)
             {
-                Vector3 posPlayer = playerData.transform.position;
-                Gizmos.matrix = Matrix4x4.TRS(new Vector3(posPlayer.x, alturaDoSpawn, posPlayer.z), Quaternion.identity, new Vector3(1f, 0.001f, 1f));
+                Gizmos.matrix = Matrix4x4.TRS(PosicaoDoPlayerNoPlano(), Quaternion.identity, new Vector3(1f, 0.001f, 1f));
                 Gizmos.color = Color.cyan;
                 Gizmos.DrawWireSphere(Vector3.zero, raioLongeDoPlayer);
+                Gizmos.color = Color.green;
+                Gizmos.DrawWireSphere(Vector3.zero, raioPertoDoPlayer);
                 Gizmos.matrix = Matrix4x4.identity;
             }
 

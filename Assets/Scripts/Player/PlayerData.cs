@@ -6,7 +6,7 @@ namespace Player
     {
         [SerializeField, Min(0)] int vidaInicial = 3;
         [SerializeField, Min(0)] int balasIniciais = 10;
-
+        
         public int Life { get; private set; }
         public int Bullets { get; private set; }
         public bool IsAlive => Life > 0;
