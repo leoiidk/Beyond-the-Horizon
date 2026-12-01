@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using Player;
+using TMPro;
 using UnityEngine;
 
 namespace Projeteis
@@ -16,6 +17,8 @@ namespace Projeteis
 
         [SerializeField]float cadenciaDeTiro;
         float tempoParaProximoTiro;
+        
+        [SerializeField] private TMP_Text text;
 
         void Start()
         {
@@ -29,6 +32,7 @@ namespace Projeteis
                 efeitosParaSpawnar = vfx[0];
                 cadenciaDeTiro = efeitosParaSpawnar.GetComponent<MovimentoDosProjectiles>().PropriedadeCadenciaDeTiro;
             }
+            text.text = playerData.Bullets.ToString();
         }
 
         // Update is called once per frame
@@ -38,6 +42,15 @@ namespace Projeteis
             {
                 tempoParaProximoTiro -= Time.deltaTime; //vou descontando o tempo que passou desde o ultimo tiro
             }
+            // o texto acompanha a munição (inclusive quando o barco coleta balas)
+            if (text.text != playerData.Bullets.ToString())
+            {
+                text.text = playerData.Bullets.ToString();
+            }
+
+            // jogo pausado: não atira
+            if (Time.timeScale == 0f) return;
+
             if (Input.GetAxis("Fire1") > 0 && playerData.HasBullets)
             {
                 TentarAtirar();
@@ -50,7 +63,7 @@ namespace Projeteis
                 playerData.TryUseBullet();
                 tempoParaProximoTiro = cadenciaDeTiro;
                 SoundManager.instance.SfxAttackPlayer();
-                Debug.Log($"QTDE: {playerData.Bullets}");
+                text.text = playerData.Bullets.ToString();
             }
 
         }

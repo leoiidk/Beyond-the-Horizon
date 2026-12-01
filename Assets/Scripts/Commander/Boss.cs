@@ -2,6 +2,7 @@ using System.Collections;
 using Commander.Ataques;
 using Commander.Estados;
 using Commander.Eventos;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -39,6 +40,7 @@ namespace Commander
         private Material materialOriginalBall;
         [SerializeField] Renderer rendBoss;
         [SerializeField] Renderer rendBall;
+        [SerializeField] GameObject efeitosParaSpawnar;
 
         private Collider _colisor;
         private Renderer[] _renderers;
@@ -91,6 +93,7 @@ namespace Commander
 
             vidaAtual -= danoProjetil;
             AtualizarBarraDeVida();
+            if (SoundManager.instance != null) SoundManager.instance.SfxDamageBoss();
             LogDeControle.Registrar($"Recebeu {danoProjetil} de dano, vida {vidaAtual}/{vidaMaxima}", this);
             Flash();
 
@@ -120,6 +123,8 @@ namespace Commander
         {
             if (objetoQueColidiu.gameObject.CompareTag("PlayerProjectile"))
             {
+                ContactPoint contato = objetoQueColidiu.contacts[0];
+                Instantiate(efeitosParaSpawnar, contato.point, quaternion.LookRotation(contato.normal,Vector3.up));
                 TomarDano();
             }
         }
@@ -160,6 +165,7 @@ namespace Commander
         {
             DefinirVisivel(false);
             if (barraDeVida != null) barraDeVida.gameObject.SetActive(false);
+            if (SoundManager.instance != null) SoundManager.instance.SfxDieBoss();
 
             LogDeControle.Registrar("Boss derrotado definitivamente!", this);
             if (canalBossDerrotado != null)
