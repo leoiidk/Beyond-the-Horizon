@@ -3668,7 +3668,7 @@ MonoBehaviour:
   playerData: {fileID: 1653937199}
   trBoss: {fileID: 1639531053}
   limiteDoCenario: {fileID: 286111841}
-  diametroZonaNegativa: 40
+  diametroZonaNegativa: 50
   diametroZonaSegura: 80
   raioLongeDoPlayer: 10
   alturaDoSpawn: 2
