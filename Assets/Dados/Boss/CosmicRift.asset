@@ -15,7 +15,7 @@ MonoBehaviour:
   nome: 
   tempoDeAviso: 0.9
   triggerDeAnimacao: 
-  vfxDeAviso: {fileID: 0}
+  vfxDeAviso: {fileID: 5057963019466933833, guid: 634faf2b9a831c04c9e5be36588a38c6, type: 3}
   velocidade: 32
   alcance: 60
   largura: 8

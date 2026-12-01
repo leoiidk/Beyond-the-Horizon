@@ -6,6 +6,7 @@ public class MenuDePausa : MonoBehaviour
     [SerializeField] GameObject painelDePausa;
     [SerializeField] GameObject painelDeOpcoes;
     [SerializeField] ScreenTransition transicao;
+    [SerializeField] ControleDeCursor controleCursor;
 
     bool pausado;
 
@@ -32,6 +33,7 @@ public class MenuDePausa : MonoBehaviour
         painelDePausa.SetActive(true);
         Time.timeScale = 0f;
         AudioListener.pause = true;
+        controleCursor.MostrarCursor();
     }
 
     public void Continuar()
@@ -41,6 +43,7 @@ public class MenuDePausa : MonoBehaviour
         if (painelDeOpcoes != null) painelDeOpcoes.SetActive(false);
         Time.timeScale = 1f;
         AudioListener.pause = false;
+        controleCursor.EsconderCursor();
     }
 
     public void AbrirOpcoes()
@@ -57,8 +60,13 @@ public class MenuDePausa : MonoBehaviour
 
     public void VoltarAoMenu()
     {
-        Continuar();
+        pausado = false;
+        painelDePausa.SetActive(false);
+        if (painelDeOpcoes != null) painelDeOpcoes.SetActive(false);
+        Time.timeScale = 1f;
+        AudioListener.pause = false;
         transicao.LoadScene("MainMenu");
+        controleCursor.MostrarCursor();
     }
 
     public void SairDoJogo()

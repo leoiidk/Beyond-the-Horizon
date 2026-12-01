@@ -1,3 +1,4 @@
+using Unity.Mathematics;
 using UnityEngine;
 
 // Pilar do tutorial: leva 3 tiros e quebra.
@@ -12,6 +13,8 @@ public class AlvoTutorial : MonoBehaviour
 
     int tirosRecebidos = 0;
     static int pilaresQuebrados = 0;
+
+    [SerializeField] GameObject efeitosParaSpawnar;
 
     void Start()
     {
@@ -58,12 +61,17 @@ public class AlvoTutorial : MonoBehaviour
 
         if (tirosRecebidos < tirosParaQuebrar)
         {
+            ContactPoint contato = colisao.contacts[0];
+            if (SoundManager.instance != null) SoundManager.instance.SfxDamageBoss();
+            Instantiate(efeitosParaSpawnar, contato.point, quaternion.LookRotation(contato.normal,Vector3.up));
             animacaoDoPilar.SetTrigger("Acerto");
         }
         else if (tirosRecebidos == tirosParaQuebrar)
         {
             animacaoDoPilar.SetTrigger("Quebrar");
             GetComponent<Collider>().enabled = false;
+
+            if (SoundManager.instance != null) SoundManager.instance.SfxDamageBoss();   
 
             pilaresQuebrados = pilaresQuebrados + 1;
             if (pilaresQuebrados == 3)
