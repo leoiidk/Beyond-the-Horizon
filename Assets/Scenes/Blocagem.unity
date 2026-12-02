@@ -9739,6 +9739,14 @@ PrefabInstance:
       value: 1.3
       objectReference: {fileID: 0}
     - target: {fileID: 4578824452008344825, guid: 69ac29b28c8395840b03307d528bf975, type: 3}
+      propertyPath: simulationSpeed
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 4578824452008344825, guid: 69ac29b28c8395840b03307d528bf975, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4578824452008344825, guid: 69ac29b28c8395840b03307d528bf975, type: 3}
       propertyPath: InitialModule.startSize.scalar
       value: 1
       objectReference: {fileID: 0}
