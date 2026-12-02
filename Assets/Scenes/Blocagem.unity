@@ -242,6 +242,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: TransicaoTela_Canvas
       objectReference: {fileID: 0}
+    - target: {fileID: 7149913404187106734, guid: 88e009db8c42a634a9a12ca06431c4c2, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3669,8 +3673,8 @@ MonoBehaviour:
   trBoss: {fileID: 1639531053}
   limiteDoCenario: {fileID: 286111841}
   diametroZonaNegativa: 50
-  diametroZonaSegura: 80
   raioLongeDoPlayer: 10
+  raioPertoDoPlayer: 25
   alturaDoSpawn: 2
   maxTentativas: 30
 --- !u!4 &841023299
@@ -5246,6 +5250,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 3339779357609930370, guid: fbc52b8712662db4986fc925c27385e0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -5255,13 +5263,13 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fbc52b8712662db4986fc925c27385e0, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1639531054}
-    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fbc52b8712662db4986fc925c27385e0, type: 3}
-      insertIndex: -1
       addedObject: {fileID: 1639531057}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fbc52b8712662db4986fc925c27385e0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1639531056}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fbc52b8712662db4986fc925c27385e0, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1639531054}
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: fbc52b8712662db4986fc925c27385e0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1639531058}

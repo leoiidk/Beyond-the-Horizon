@@ -10,12 +10,36 @@ namespace Commander
         void Start()
         {
             tr = transform;
+
+            Vector3 direcao = trAlvo.position - tr.position;
+            
+            direcao.y = 0;
+
+            if (direcao.sqrMagnitude > 0.001f)
+            {
+                tr.rotation = Quaternion.LookRotation(direcao);
+            }
         }
 
         // Update is called once per frame
         void Update()
         {
-            tr.forward = Vector3.Slerp(tr.forward, trAlvo.position - tr.position, Time.deltaTime * velRotacao);
+            Vector3 direcao = trAlvo.position - tr.position;
+
+            direcao.y = 0;
+
+            if (direcao.sqrMagnitude < 0.001f)
+            {
+               return; 
+            }
+            Quaternion rotacaoAlvo = Quaternion.LookRotation(direcao);
+
+            tr.rotation = Quaternion.Slerp(tr.rotation, rotacaoAlvo, Time.deltaTime * velRotacao);
+        }
+
+        void SeguirBarco()
+        {
+            
         }
     }
 }
