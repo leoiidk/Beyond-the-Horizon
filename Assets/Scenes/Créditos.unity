@@ -2839,12 +2839,10 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'BEYOND THE
-
-    HORIZON'
+  m_text: ORVYSS
   m_isRightToLeft: 0
-  m_fontAsset: {fileID: 11400000, guid: 902fd2dc819e4b142ada29c0906a2c8b, type: 2}
-  m_sharedMaterial: {fileID: 3209708118195123081, guid: 902fd2dc819e4b142ada29c0906a2c8b, type: 2}
+  m_fontAsset: {fileID: 11400000, guid: 1e61f77295a497447994ae9e53569819, type: 2}
+  m_sharedMaterial: {fileID: -503557601300970230, guid: 1e61f77295a497447994ae9e53569819, type: 2}
   m_fontSharedMaterials: []
   m_fontMaterial: {fileID: 0}
   m_fontMaterials: []
@@ -2868,8 +2866,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 54
-  m_fontSizeBase: 54
+  m_fontSize: 80
+  m_fontSizeBase: 80
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
